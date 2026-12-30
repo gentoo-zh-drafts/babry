@@ -1,0 +1,17 @@
+name: Sync with upstream
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "upstream tag to build, e.g. v0.85.0"
+        required: true
+
+jobs:
+  sync-mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update mirror
+        uses: gentoo-zh-drafts/crate-dist-mirror-action@v2
+        with:
+          ssh-private-key: ${{ secrets.ssh_key }}
+          tag-filter: ${{ inputs.tag }}
